@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RailReserve — Railway Reservation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">
+        <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15l1-8a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2l1 8"/><path d="M4 15h16"/><circle cx="7.5" cy="17.5" r="1.5"/><circle cx="16.5" cy="17.5" r="1.5"/><path d="M6 11h12"/></svg>
+      </div>
+      <div>
+        <div class="brand-name">RailReserve</div>
+        <div class="brand-tag">A better way to get there</div>
+      </div>
+    </div>
+    <nav class="tabs" role="tablist">
+      <button class="tab active" data-tab="search">Search</button>
+      <button class="tab" data-tab="trains">All Trains</button>
+      <button class="tab" data-tab="book">Book Ticket</button>
+      <button class="tab" data-tab="cancel">Cancel</button>
+      <button class="tab" data-tab="lookup">PNR Lookup</button>
+      <button class="tab" data-tab="history">History</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="eyebrow-line"></span> YOUR NEXT STOP STARTS HERE</div>
+        <h1>Take the scenic<br/>route <em>home.</em></h1>
+        <p>Good journeys begin with a little less guesswork. Find your train, pick your berth, and leave the rest to us.</p>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="art-sun"></div>
+        <div class="art-label label-from">YOUR CITY</div>
+        <div class="art-label label-to">SOMEWHERE NEW</div>
+        <svg class="route-art" viewBox="0 0 560 230" fill="none">
+          <path class="route-dash" d="M34 177C145 177 144 79 263 79s122 98 263 98" stroke="currentColor" stroke-width="2" stroke-dasharray="5 8"/>
+          <circle cx="34" cy="177" r="7" fill="currentColor"/><circle cx="526" cy="177" r="7" fill="currentColor"/>
+          <g class="train-illustration" transform="translate(248 51)">
+            <rect x="0" y="0" width="62" height="36" rx="10" fill="#2468D8"/>
+            <path d="M9 8h17v11H9zM36 8h17v11H36z" fill="#DCE9F9"/>
+            <path d="M12 36l-6 10m44-10 6 10" stroke="#2468D8" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="16" cy="39" r="3" fill="#102238"/><circle cx="46" cy="39" r="3" fill="#102238"/>
+          </g>
+          <path d="M280 97v26" stroke="#E7734F" stroke-width="2"/>
+          <path d="M280 123l-7-9h14l-7 9z" fill="#E7734F"/>
+        </svg>
+        <span class="art-caption">THE LONG WAY IS OFTEN THE GOOD WAY.</span>
+      </div>
+      <div class="hero-index"><span>01</span> / FIND YOUR WAY</div>
+    </section>
+
+    <!-- SEARCH -->
+    <section class="panel active" id="tab-search">
+      <div class="card">
+        <div class="card-head">
+          <h2>Find trains</h2>
+          <p>Search by source &amp; destination or by keyword.</p>
+        </div>
+        <div class="search-grid">
+          <div class="field">
+            <label>Source station</label>
+            <input id="src" type="text" placeholder="e.g. Mumbai Central" />
+          </div>
+          <div class="field">
+            <label>Destination station</label>
+            <input id="dst" type="text" placeholder="e.g. New Delhi" />
+          </div>
+          <div class="field">
+            <label>Or keyword</label>
+            <input id="kw" type="text" placeholder="train name / number / station" />
+          </div>
+          <div class="field action">
+            <button class="btn primary" onclick="doSearch()">Search trains</button>
+          </div>
+        </div>
+      </div>
+      <div id="searchResults" class="results"></div>
+    </section>
+
+    <!-- ALL TRAINS -->
+    <section class="panel" id="tab-trains">
+      <div class="card">
+        <div class="card-head row">
+          <div>
+            <h2>All trains</h2>
+            <p>Live availability across the network.</p>
+          </div>
+          <button class="btn ghost" onclick="loadAllTrains()">Refresh</button>
+        </div>
+      </div>
+      <div id="allTrains" class="results"></div>
+    </section>
+
+    <!-- BOOK -->
+    <section class="panel" id="tab-book">
+      <div class="card">
+        <div class="card-head">
+          <h2>Book a ticket</h2>
+          <p>Select a train, add passengers, and confirm.</p>
+        </div>
+        <div class="field">
+          <label>Train</label>
+          <select id="bookTrain"></select>
+        </div>
+        <div id="trainInfo" class="train-info"></div>
+
+        <div class="passengers-head">
+          <h3>Passengers</h3>
+          <button class="btn small" onclick="addPassenger()">+ Add passenger</button>
+        </div>
+        <div id="passengerList"></div>
+
+        <div class="book-actions">
+          <button class="btn primary" onclick="submitBooking()">Confirm booking</button>
+        </div>
+      </div>
+      <div id="bookResult" class="results"></div>
+    </section>
+
+    <!-- CANCEL -->
+    <section class="panel" id="tab-cancel">
+      <div class="card">
+        <div class="card-head">
+          <h2>Cancel a ticket</h2>
+          <p>Enter the PNR to cancel. Waiting-list passengers are auto-promoted.</p>
+        </div>
+        <div class="field">
+          <label>PNR number</label>
+          <input id="cancelPnr" type="text" placeholder="9-digit PNR" />
+        </div>
+        <button class="btn danger" onclick="doCancel()">Cancel ticket</button>
+      </div>
+      <div id="cancelResult" class="results"></div>
+    </section>
+
+    <!-- LOOKUP -->
+    <section class="panel" id="tab-lookup">
+      <div class="card">
+        <div class="card-head">
+          <h2>PNR lookup</h2>
+          <p>View full ticket details by PNR.</p>
+        </div>
+        <div class="field">
+          <label>PNR number</label>
+          <input id="lookupPnr" type="text" placeholder="9-digit PNR" />
+        </div>
+        <button class="btn primary" onclick="doLookup()">Look up</button>
+      </div>
+      <div id="lookupResult" class="results"></div>
+    </section>
+
+    <!-- HISTORY -->
+    <section class="panel" id="tab-history">
+      <div class="card">
+        <div class="card-head row">
+          <div>
+            <h2>Booking history</h2>
+            <p>All bookings, newest first.</p>
+          </div>
+          <button class="btn ghost" onclick="loadHistory()">Refresh</button>
+        </div>
+      </div>
+      <div id="historyResult" class="results"></div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

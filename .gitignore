@@ -1,0 +1,17 @@
+# Compiled classes / build output
+out/
+bin/
+*.class
+
+# IDE / editor
+.idea/
+.vscode/
+*.iml
+*.swp
+
+# OS junk
+Thumbs.db
+.DS_Store
+
+# Local logs
+*.log
